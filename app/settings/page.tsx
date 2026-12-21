@@ -32,6 +32,7 @@ export default function SettingsPage() {
       </section>
       <section className="card stack">
         <label className="row"><input type="checkbox" checked={store.showSessionTimer} onChange={(e) => store.set({ showSessionTimer: e.target.checked })} /> Show countdown timer during Study Session</label>
+        <label className="row"><input type="checkbox" checked={store.practiceTimer} onChange={(e) => store.set({ practiceTimer: e.target.checked })} /> Time toss-ups in practice</label>
         <label className="row"><input type="checkbox" checked={store.parentReadsAloud} onChange={(e) => store.set({ parentReadsAloud: e.target.checked })} /> Parent reads toss-ups aloud</label>
         <p className="muted">When enabled, answers stay hidden until you tap Reveal.</p>
       </section>

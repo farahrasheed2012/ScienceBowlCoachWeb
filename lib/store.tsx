@@ -31,6 +31,7 @@ export type State = {
   currentWeek: number;
   weekManuallySet: boolean;
   showSessionTimer: boolean;
+  practiceTimer: boolean;
   parentReadsAloud: boolean;
   readQuestionsAloud: boolean;
   autoReadQuestions: boolean;
@@ -69,6 +70,7 @@ const defaultState = (): State => ({
   currentWeek: weekNumber(),
   weekManuallySet: false,
   showSessionTimer: true,
+  practiceTimer: true,
   parentReadsAloud: false,
   readQuestionsAloud: false,
   autoReadQuestions: true,
@@ -525,6 +527,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       const keep = {
         appAppearance: state.appAppearance,
         showSessionTimer: state.showSessionTimer,
+        practiceTimer: state.practiceTimer,
         parentReadsAloud: state.parentReadsAloud,
         studentName: state.studentName,
         syncCode: state.syncCode,
@@ -613,6 +616,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         studentName: trimmed,
         appAppearance: state.appAppearance,
         showSessionTimer: state.showSessionTimer,
+        practiceTimer: state.practiceTimer,
         parentReadsAloud: state.parentReadsAloud,
       }, crypto.randomUUID());
       bagRef.current = { ...bagRef.current, [state.profileId]: snapshotState(state), [next.profileId]: next };

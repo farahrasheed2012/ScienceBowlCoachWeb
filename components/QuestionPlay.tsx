@@ -19,7 +19,7 @@ type Phase = "live" | "buzzed" | "revealed" | "done";
 export function QuestionPlay({
   questions,
   title,
-  timed = true,
+  timed: timedProp = true,
   topicLabel,
   onRoundComplete,
 }: {
@@ -31,6 +31,7 @@ export function QuestionPlay({
   onRoundComplete?: (summary: { hits: number; seen: number }) => void;
 }) {
   const store = useStore();
+  const timed = timedProp && store.practiceTimer;
   const [list] = useState(questions);
   const [index, setIndex] = useState(0);
   const [phase, setPhase] = useState<Phase>("live");
@@ -327,6 +328,11 @@ export function QuestionPlay({
         ) : (
           <p className="faint">{index + 1} / {list.length}</p>
         )}
+        {timedProp && phase !== "revealed" ? (
+          <button className="text-btn" type="button" onClick={() => store.set({ practiceTimer: !store.practiceTimer })}>
+            {store.practiceTimer ? "Timer off" : "Timer on"}
+          </button>
+        ) : null}
       </div>
       <div key={question.id} className={`play-card q-enter ${tone}`} data-phase={phase}>
         <p className="stem">{question.questionText}</p>
